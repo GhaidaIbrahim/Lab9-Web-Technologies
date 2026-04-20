@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab 9 - Task 3</title>
+    <style>
+        table { width: 60%; border-collapse: collapse; margin: 20px auto; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background-color: #2196F3; color: white; }
+        h2 { text-align: center; color: #333; }
+    </style>
+</head>
+<body>
+    <h2>Oldest Book per Publisher</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Publisher Name</th>
+                <th>Oldest Book Publication Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pub in publishers %}
+            <tr>
+                <td>{{ pub.name }}</td>
+                <td>
+                    {% if pub.oldest_book_date %}
+                        {{ pub.oldest_book_date|date:"F d, Y" }}
+                    {% else %}
+                        No books available
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

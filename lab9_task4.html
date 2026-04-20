@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab 9 - Task 4</title>
+    <style>
+        table { width: 80%; border-collapse: collapse; margin: 20px auto; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background-color: #f39c12; color: white; }
+        h2 { text-align: center; color: #333; }
+    </style>
+</head>
+<body>
+    <h2>Publisher Price Statistics (Avg, Min, Max)</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Publisher Name</th>
+                <th>Average Price</th>
+                <th>Minimum Price</th>
+                <th>Maximum Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pub in publishers %}
+            <tr>
+                <td>{{ pub.name }}</td>
+                <td>${{ pub.average_price|default:"0.00"|stringformat:".2f" }}</td>
+                <td>${{ pub.min_price|default:"0.00" }}</td>
+                <td>${{ pub.max_price|default:"0.00" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

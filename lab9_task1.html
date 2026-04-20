@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lab 9 - Task 1</title>
+    <style>
+        table { width: 80%; border-collapse: collapse; margin: 20px auto; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        h2 { text-align: center; color: #333; }
+    </style>
+</head>
+<body>
+    <h2>Books Availability Percentage</h2>
+    <p style="text-align: center;">Total Inventory: <strong>{{ total }}</strong> units</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Book Title</th>
+                <th>Quantity in Stock</th>
+                <th>Availability Percentage</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.quantity }}</td>
+                <td>{{ book.availability_pct|stringformat:".2f" }}%</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No books found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
